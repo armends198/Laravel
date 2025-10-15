@@ -6,16 +6,20 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/home', function ()  {
-    return view('pages.home', ["title" => "Home Page"]);
+Route::get('/home', function () {
+    return view("pages.home", ["title"=> "HomePage"]);
 });
 
-Route::get('/contact', function ()  {
-    $listofContacts = [
-      ["name" => "John Doe", "id" => 1 , "email" => "john@example.com"],
-      ["name" => "Jane Smith", "id" => 2, "email" => "jane@example.com"],
-      ["name" => "Alice Johnson", "id" => 3, "email" => "alice@example.com"],
-      ["name" => "Bob Brown", "id" => 4, "email" => "bob@example.com"],
+Route::get('/contacts', function () {
+    $listOfContacts = [
+        ["name"=> "First Contact", "id"=> "1", "email"=> "first@email.com"],
+        ["name"=> "Second Contact", "id"=> "2", "email"=> "second@email.com"],
+        ["name"=> "Third Contact", "id"=> "3", "email"=> "third@email.com"],
     ];
-    return view('pages.contact', ["contact" => "Contact Page", "list" => $listofContacts]);
+
+    return view("pages.contacts", ["listOfContacts" => $listOfContacts]);
+});
+
+Route::get('/contacts/{id}', function ($id) {
+    return view("pages.contact", ["id" => $id]);
 });
