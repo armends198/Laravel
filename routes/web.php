@@ -5,13 +5,14 @@ use App\Http\Controllers\JobController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return view("pages.home");
 });
 
-/*Route::get('/jobs', function () {
+
+Route::get('/jobs', function () {
     return view("jobs.index");
 });
-*/
+
 
 //Route::get("/jobs", function () {
 //    $jobs = [
@@ -31,12 +32,18 @@ Route::get('/', function () {
 //    //return view('jobs.index', compact('title', 'jobs'));
 //});
 
-Route::get('/jobs', [JobController::class, 'index']);
-
+Route::resource('jobs', JobController::class);
+/*Route::get('/jobs', [JobController::class, 'index']);
+Route::get('/jobs/create', [JobController::class, 'create']);
+Route::post('/jobs', [JobController::class, 'store']);
+Route::get('/jobs/{id}', [JobController::class, 'show']);
+Route::get('/jobs/{id}/edit', [JobController::class, 'edit']);
+Route::put('/jobs/{id}', [JobController::class, 'update']);
+Route::delete('/jobs/{id}', [JobController::class, 'destroy']);
 
 Route::resource('jobs', JobController::class);
 
-
+*/
 
 
 //Route::get('/home', function () {
