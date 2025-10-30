@@ -16,7 +16,7 @@
   <title>Workopia</title>
   </head>
 
-  <body class="bg-yellow-700">
+  <body class="white">
     <x-header />
     <main class="container mx-auto p-4 mt-4">{{ $slot }}</main>
   </body>
